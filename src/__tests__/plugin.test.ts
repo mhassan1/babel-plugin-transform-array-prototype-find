@@ -11,6 +11,12 @@ pluginTester({
       code: 'f();',
     },
     {
+      code: 'a[find](predicate);',
+    },
+    {
+      code: 'a?.[find]?.(predicate);',
+    },
+    {
       code: '[1, 2, 3].find(v => v === 1);',
       output: '[1, 2, 3].filter((v) => v === 1)[0];',
     },

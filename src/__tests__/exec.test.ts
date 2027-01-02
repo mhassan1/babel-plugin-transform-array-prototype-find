@@ -7,6 +7,11 @@ const executeTransformed = (code: string) => {
 };
 
 describe('exec', () => {
+  it('uses the value of a computed key even when the variable is called find', () => {
+    expect(executeTransformed("const find = 'findIndex'; [4, 7][find](v => v === 7)")).toBe(1);
+    expect(executeTransformed("const find = 'some'; const a = [4, 7]; a?.[find]?.(v => v > 8)")).toBe(false);
+  });
+
   it('should give output that is functionally equivalent to input', () => {
     expect(executeTransformed('[1, 2, 3].find(v => v === 1)')).toBe(1);
     expect(executeTransformed('[1, 2, 3].find(v => v === 0)')).toBe(undefined);
