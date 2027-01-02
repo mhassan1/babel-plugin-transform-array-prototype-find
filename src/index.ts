@@ -24,9 +24,10 @@ export default function pluginTransformArrayFind({ types: t }: { types: typeof B
 
     if (!t.isMemberExpression(callee) && !t.isOptionalMemberExpression(callee)) return;
 
-    if (!t.isIdentifier(callee.property, { name: 'find' }) && !t.isStringLiteral(callee.property, { value: 'find' })) {
-      return;
-    }
+    const isStaticFind =
+      t.isStringLiteral(callee.property, { value: 'find' }) ||
+      (!callee.computed && t.isIdentifier(callee.property, { name: 'find' }));
+    if (!isStaticFind) return;
 
     const argsHaveSpreadElement = args.some((arg) => t.isSpreadElement(arg));
     const innerArgs = Array(args.length)
